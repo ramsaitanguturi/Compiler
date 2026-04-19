@@ -127,6 +127,7 @@ Source → Lexer → Parser → TAC → Assembly → Executable
 
 ## 👨‍💻 Author
 
+**T Ram Sai** | [GitHub](https://github.com/ramsaitanguturi) | [LinkedIn](https://www.linkedin.com/in/ram-sai-t-404954333/)
 **Ayush Gatla** | [GitHub](https://github.com/ayushgatla) | [LinkedIn](https://linkedin.com/in/ayush-gatla)
 
 ---
