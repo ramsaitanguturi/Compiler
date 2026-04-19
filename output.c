@@ -1,56 +1,42 @@
 #include <stdio.h>
 
-int main(){
-int t0,a,t1,t2,t3,b,t4,t5,t6,c,t7,t8,t9,d,t10,t11,t12,t13,t14,t15,t16,t17,t18,t19,t20,t21,t22;
+int getFive(){
+int t0;
+t0 = 5;
+return t0;
+}
 
-t0 = 1;
-a = t0;
+int main(){
+int x,t1,a,t2,b,t3,i,t4,t5,t6,t7,t8,t9;
+
+printf("%s\n", "Program Start");
+scanf("%d", &x);
+t1 = getFive();
+a = t1;
+t2 = a + x;
+b = t2;
+printf("%d\n", b);
+t3 = 0;
+i = t3;
 L0:
-t1 = 4;
-t2 = a < t1;
-if(!t2) goto L1;
-t3 = 1;
-b = t3;
+t4 = 3;
+t5 = i < t4;
+if(!t5) goto L1;
+t6 = 10;
+t7 = b > t6;
+if(!t7) goto L2;
+printf("%s\n", "big");
+goto L3;
 L2:
-t4 = 4;
-t5 = b < t4;
-if(!t5) goto L3;
-t6 = 1;
-c = t6;
-L4:
-t7 = 4;
-t8 = c < t7;
-if(!t8) goto L5;
-t9 = 1;
-d = t9;
-L6:
-t10 = 4;
-t11 = d < t10;
-if(!t11) goto L7;
-t12 = a + b;
-t13 = t12 + c;
-t14 = t13 + d;
-printf("%d\n", t14);
-t15 = 1;
-t16 = d + t15;
-d = t16;
-goto L6;
-L7:
-t17 = 1;
-t18 = c + t17;
-c = t18;
-goto L4;
-L5:
-t19 = 1;
-t20 = b + t19;
-b = t20;
-goto L2;
+printf("%s\n", "small");
 L3:
-t21 = 1;
-t22 = a + t21;
-a = t22;
+printf("%d\n", i);
+t8 = 1;
+t9 = i + t8;
+i = t9;
 goto L0;
 L1:
+printf("%s\n", "Program End");
 
 return 0;
 }

@@ -165,24 +165,23 @@ void generate_ir(AST *node)
             break;
         }
 
-        case AST_IF:
-        {
-            char *cond   = generate_expr(node->left);
-            char *L_else = new_label();
-            char *L_end  = new_label();
+case AST_IF:
+{
+    char *cond   = generate_expr(node->left);
+    char *L_else = new_label();
+    char *L_end  = new_label();
 
-            emit("IF_FALSE", cond, "", L_else);
-            generate_ir(node->right->left);
-            emit("GOTO", "", "", L_end);
-            emit("LABEL", L_else, "", "");
+    emit("IF_FALSE", cond, "", L_else);
+    generate_ir(node->right);          // then_branch is node->right directly
+    emit("GOTO", "", "", L_end);
+    emit("LABEL", L_else, "", "");
 
-            if(node->right->right)
-                generate_ir(node->right->right);
+    if(node->third)                    // else_branch is node->third
+        generate_ir(node->third);
 
-            emit("LABEL", L_end, "", "");
-            break;
-        }
-
+    emit("LABEL", L_end, "", "");
+    break;
+}
         case AST_WHILE:
         {
             char *L0 = new_label();
