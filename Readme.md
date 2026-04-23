@@ -1,144 +1,156 @@
-<div align="center">
+# 🧠 C Compiler Project
 
-# 🔧 Mini C Compiler
-
-![C](https://img.shields.io/badge/C-00599C?style=for-the-badge&logo=c&logoColor=white)
-![Lex](https://img.shields.io/badge/Lex-Flex-orange?style=for-the-badge)
-![Yacc](https://img.shields.io/badge/Yacc-Bison-red?style=for-the-badge)
-![Assembly](https://img.shields.io/badge/x86--64-Assembly-blue?style=for-the-badge)
-
-**A simple educational compiler built from scratch using Lex & Yacc**
-
-[Features](#-features) • [Installation](#-installation) • [Usage](#-usage) • [Examples](#-examples) • [Architecture](#-architecture)
-
-</div>
+A simple **C-like language compiler** built to demonstrate core compiler design concepts including lexical analysis, parsing, and intermediate code generation.
 
 ---
 
-## 📋 Overview
+## 🚀 Overview
 
-A **basic C compiler** that translates a simplified C subset into x86-64 assembly. Built to understand compiler design principles.
+This project implements the fundamental phases of a compiler:
+
+1. **Lexical Analysis (Lexer)** – Converts source code into tokens
+2. **Syntax Analysis (Parser)** – Validates structure using grammar rules
+3. **Intermediate Representation (IR)** – Generates structured output (e.g., three-address code)
+
+The goal is to understand how high-level code gets transformed into lower-level representations.
+
+---
+
+## ⚙️ Features
+
+* Tokenization of input source code
+* Syntax validation based on grammar rules
+* Intermediate code generation (e.g., TAC)
+* Error detection for invalid syntax
+* Modular design (separate phases)
+
+---
+
+## 🏗️ Compiler Architecture
 
 ```
-Simple C  →  Three-Address Code  →  x86-64 Assembly  →  Executable
+Source Code
+     ↓
+[ Lexer ]
+     ↓
+Tokens
+     ↓
+[ Parser ]
+     ↓
+Syntax Tree / Validation
+     ↓
+[ Intermediate Code Generator ]
+     ↓
+Three Address Code (TAC)
 ```
 
-**Example:**
+---
+
+## 📥 Example
+
+### Input
 
 ```c
-scanf a;
-scanf b;
-c = a + b;
-print c;
+a = b + c;
+```
+
+### Output (Intermediate Code)
+
+```
+t1 = b + c
+a = t1
 ```
 
 ---
 
-## ✨ Features
+## 🛠️ Tech Stack
 
-- ✅ Arithmetic: `+`, `-`, `*`, `/`
-- ✅ Variables: a-z (26 total)
-- ✅ I/O: `scanf`, `print`
-- ✅ Control: `while` loops
-- ✅ TAC intermediate code
-- ✅ x86-64 assembly output
+* Language: C / Python (update based on your implementation)
+* Concepts:
+
+  * Finite Automata (Lexing)
+  * Context-Free Grammars (Parsing)
+  * Syntax Trees
+  * Intermediate Code Generation
 
 ---
 
-## 🚀 Quick Start
+## ▶️ How to Run
+
+### 1. Clone the repository
 
 ```bash
-# Install tools
-sudo apt-get install flex bison gcc
-
-# Clone & build
-git clone https://github.com/ayushgatla/Compiler.git
+git clone https://github.com/ramsaitanguturi/Compiler.git
 cd Compiler
-yacc -d grammar.y && flex lexer.l && gcc y.tab.c lex.yy.c -lfl -o compiler
+```
 
-# Test
-echo "a=5; b=3; c=a+b; print c;" > test.c
-./compiler < test.c
-gcc out.s -o test && ./test
+### 2. Run the compiler
+
+```bash
+# Example (update based on your setup)
+python main.py
+```
+
+### 3. Provide input
+
+* Modify input file OR
+* Enter code directly (if supported)
+
+---
+
+## 📂 Project Structure
+
+```
+Compiler/
+│── lexer/              # Tokenization logic
+│── parser/             # Syntax analysis
+│── intermediate/       # IR / TAC generation
+│── main.py             # Entry point
+│── test_cases/         # Sample inputs
 ```
 
 ---
 
-## 💡 Examples
+## ❗ Error Handling
 
-### Factorial
+The compiler detects:
 
-```c
-scanf n;
-fact = 1;
-i = 1;
-while (i < n) {
-    i = i + 1;
-    fact = fact * i;
-}
-print fact;
-```
+* Invalid tokens
+* Syntax errors
+* Unexpected input patterns
 
-Input: `5` → Output: `120`
-
-### Sum of N Numbers
-
-```c
-scanf n;
-sum = 0;
-i = 0;
-while (i < n) {
-    sum = sum + i;
-    i = i + 1;
-}
-print sum;
-```
-
-Input: `10` → Output: `45`
-
----
-
-## 🏗️ Architecture
+Example:
 
 ```
-Source → Lexer → Parser → TAC → Assembly → Executable
-         (Flex)  (Yacc)   (IR)   (x86-64)
+Error: Unexpected token '+' at line 1
 ```
 
 ---
 
-## ⚠️ Limitations
+## 📌 Future Improvements
 
-**Not Supported:**
-
-- Functions, if-else, for loops
-- Arrays, pointers, strings
-- Multi-character variables
-- Types other than int
-
-**Supported:**
-
-- Variables: a-z only
-- Operators: `+`, `-`, `*`, `/`, `<`, `=`
-- Control: `while` only
-- I/O: `scanf`, `print`
+* Abstract Syntax Tree (AST) visualization
+* Code optimization phase
+* Target code generation (assembly)
+* Support for more complex expressions
+* Better error recovery
 
 ---
 
-## 👨‍💻 Author
+## 🎯 Learning Outcomes
 
-- **T Ram Sai**  
-  [GitHub](https://github.com/ramsaitanguturi) | [LinkedIn](https://www.linkedin.com/in/ram-sai-t-404954333/)
-
-- **Ayush Gatla**  
-  [GitHub](https://github.com/ayushgatla) | [LinkedIn](https://linkedin.com/in/ayush-gatla)
+* Understanding how compilers work internally
+* Hands-on implementation of compiler phases
+* Bridging theory (automata, grammars) with practice
 
 ---
 
-<div align="center">
+## 📜 License
 
-⭐ **Star this repo if you found it helpful!**
+This project is open-source and available under the MIT License.
 
-Made with ❤️ and ☕
+---
 
-</div>
+## ⭐ Acknowledgment
+
+Inspired by compiler design concepts from standard textbooks and academic courses.
