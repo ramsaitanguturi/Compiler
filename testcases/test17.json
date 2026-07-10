@@ -1,0 +1,3 @@
+{
+  "expected_program_output": "Stress Test Begin\n16\neven index\n0\n0\n1\nodd index\n1\n1\n2\neven index\n2\n2\n3\nodd index\n3\n3\n4\neven index\n4\n4\n5\nsum\n10\nStress Test End"
+}

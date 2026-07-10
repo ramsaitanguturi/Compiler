@@ -1,0 +1,5 @@
+func myfunc(a, b) {
+    display a + b;
+}
+
+myfunc(10, 20);

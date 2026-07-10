@@ -1,0 +1,7 @@
+float x;
+float y;
+float z;
+x = 5.5;
+y = 2.0;
+z = x / y;
+display z;

@@ -1,7 +1,5 @@
-#ifndef SYMBOL_H    /*helps so thst declarationd are not duplicated*/
+#ifndef SYMBOL_H    /*helps so that declarations are not duplicated*/
 #define SYMBOL_H
-
-#define MAX_SYMBOLS 256
 
 typedef enum {
     SYM_VAR,
@@ -9,16 +7,25 @@ typedef enum {
     SYM_PARAM
 } SymbolType;
 
+typedef enum {
+    TYPE_INT,
+    TYPE_FLOAT,
+    TYPE_CHAR
+} DataType;
+
 typedef struct {
-    char name[32];
+    char name[128];
     SymbolType type;
-    int scope;
+    char scope_name[128];
+    DataType data_type;
 } Symbol;
 
-extern Symbol symtab[MAX_SYMBOLS];  /*here extern makes sure that double declaration doesnt happen*/
+extern Symbol *symtab;  /*here extern makes sure that double declaration doesnt happen*/
 extern int symcount;
 
-void add_symbol(char *name, SymbolType type, int scope);
-int lookup_symbol(char *name);
+void add_symbol(char *name, SymbolType type, const char *scope_name, DataType data_type);
+int lookup_symbol(char *name, const char *scope_name);
+void free_symbols(void);
 
 #endif
+

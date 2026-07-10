@@ -1,0 +1,9 @@
+func foo(x, y) {
+    give x + y;
+}
+func bar(z) {
+    give z * 2;
+}
+
+ans = foo(1, bar(3));
+display ans;

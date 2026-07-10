@@ -1,0 +1,7 @@
+int a = 1;
+float b = 2;
+char c = 3;
+
+display a;
+display b;
+display c;

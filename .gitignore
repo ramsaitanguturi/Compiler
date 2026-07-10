@@ -1,0 +1,15 @@
+# Generated compiler executable
+compiler
+compiler.exe
+
+# Generated test program executable
+program
+program.exe
+
+# Flex and Bison output files
+lex.yy.c
+parser.tab.c
+parser.tab.h
+
+# Generated transpiler output C file
+output.c

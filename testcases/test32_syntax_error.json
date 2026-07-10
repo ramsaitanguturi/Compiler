@@ -1,0 +1,4 @@
+{
+  "expected_compiler_exit_code": 1,
+  "expected_compiler_output": "Syntax error"
+}

@@ -1,0 +1,3 @@
+{
+  "expected_program_output": "Printing GOTO:\n42\nPrinting PRINT:\n100\nPrinting SCAN:\n200\nPrinting IFFALSE:\n300"
+}

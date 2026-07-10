@@ -55,33 +55,39 @@ extern int yydebug;
     YYerror = 256,                 /* error  */
     YYUNDEF = 257,                 /* "invalid token"  */
     NUM = 258,                     /* NUM  */
-    STRING = 259,                  /* STRING  */
-    LT = 260,                      /* LT  */
-    GT = 261,                      /* GT  */
-    LE = 262,                      /* LE  */
-    GE = 263,                      /* GE  */
-    EQ = 264,                      /* EQ  */
-    NE = 265,                      /* NE  */
-    PRINT = 266,                   /* PRINT  */
-    SCAN = 267,                    /* SCAN  */
-    IF = 268,                      /* IF  */
-    ELSE = 269,                    /* ELSE  */
-    WHILE = 270,                   /* WHILE  */
-    RETURN = 271,                  /* RETURN  */
-    PLUS = 272,                    /* PLUS  */
-    MINUS = 273,                   /* MINUS  */
-    MUL = 274,                     /* MUL  */
-    DIV = 275,                     /* DIV  */
-    REM = 276,                     /* REM  */
-    ASSIGN = 277,                  /* ASSIGN  */
-    LPAREN = 278,                  /* LPAREN  */
-    RPAREN = 279,                  /* RPAREN  */
-    SEMICOLON = 280,               /* SEMICOLON  */
-    LBRACE = 281,                  /* LBRACE  */
-    RBRACE = 282,                  /* RBRACE  */
-    FUNC = 283,                    /* FUNC  */
-    COMMA = 284,                   /* COMMA  */
-    ID = 285                       /* ID  */
+    FLOAT_NUM = 259,               /* FLOAT_NUM  */
+    TYPE = 260,                    /* TYPE  */
+    STRING = 261,                  /* STRING  */
+    LT = 262,                      /* LT  */
+    GT = 263,                      /* GT  */
+    LE = 264,                      /* LE  */
+    GE = 265,                      /* GE  */
+    EQ = 266,                      /* EQ  */
+    NE = 267,                      /* NE  */
+    PRINT = 268,                   /* PRINT  */
+    SCAN = 269,                    /* SCAN  */
+    IF = 270,                      /* IF  */
+    ELSE = 271,                    /* ELSE  */
+    WHILE = 272,                   /* WHILE  */
+    RETURN = 273,                  /* RETURN  */
+    PLUS = 274,                    /* PLUS  */
+    MINUS = 275,                   /* MINUS  */
+    MUL = 276,                     /* MUL  */
+    DIV = 277,                     /* DIV  */
+    REM = 278,                     /* REM  */
+    ASSIGN = 279,                  /* ASSIGN  */
+    LPAREN = 280,                  /* LPAREN  */
+    RPAREN = 281,                  /* RPAREN  */
+    SEMICOLON = 282,               /* SEMICOLON  */
+    LBRACE = 283,                  /* LBRACE  */
+    RBRACE = 284,                  /* RBRACE  */
+    FUNC = 285,                    /* FUNC  */
+    COMMA = 286,                   /* COMMA  */
+    AND = 287,                     /* AND  */
+    OR = 288,                      /* OR  */
+    NOT = 289,                     /* NOT  */
+    UNARY_MINUS = 290,             /* UNARY_MINUS  */
+    ID = 291                       /* ID  */
   };
   typedef enum yytokentype yytoken_kind_t;
 #endif
@@ -90,13 +96,14 @@ extern int yydebug;
 #if ! defined YYSTYPE && ! defined YYSTYPE_IS_DECLARED
 union YYSTYPE
 {
-#line 16 "parser.y"
+#line 17 "parser.y"
 
     int num;
+    double fnum;
     char* str;
     AST *node;
 
-#line 100 "parser.tab.h"
+#line 107 "parser.tab.h"
 
 };
 typedef union YYSTYPE YYSTYPE;

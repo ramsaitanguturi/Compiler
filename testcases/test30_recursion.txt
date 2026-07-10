@@ -1,0 +1,12 @@
+func fib(n) {
+    if (n <= 0) {
+        give 0;
+    }
+    if (n == 1) {
+        give 1;
+    }
+    give fib(n - 1) + fib(n - 2);
+}
+
+val = fib(6);
+display val;

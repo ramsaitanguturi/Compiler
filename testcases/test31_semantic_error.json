@@ -1,0 +1,4 @@
+{
+  "expected_compiler_exit_code": 1,
+  "expected_compiler_output": "Semantic Error: Line 1: variable x not declared"
+}

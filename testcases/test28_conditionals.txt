@@ -1,0 +1,20 @@
+int a = 10;
+int b = 20;
+
+if (a > b) {
+    display "a is greater";
+} else {
+    display "b is greater";
+}
+
+if (a < b) {
+    if (a == 10) {
+        display "a is ten";
+    }
+}
+
+if (a == 5) {
+    display "a is five";
+} else {
+    display "a is not five";
+}

@@ -1,0 +1,16 @@
+GOTO = 42;
+PRINT = 100;
+SCAN = 200;
+IFFALSE = 300;
+
+display "Printing GOTO:";
+display GOTO;
+
+display "Printing PRINT:";
+display PRINT;
+
+display "Printing SCAN:";
+display SCAN;
+
+display "Printing IFFALSE:";
+display IFFALSE;

@@ -1,0 +1,4 @@
+{
+  "expected_compiler_output": "Semantic Warning: Line 2: Type mismatch",
+  "expected_program_output": "2"
+}

@@ -1,0 +1,25 @@
+func calculateSumOfThree(firstParam, secondParam, thirdParam) {
+    give firstParam + secondParam + thirdParam;
+}
+
+func multiplyByTwo(val) {
+    give val * 2;
+}
+
+func testScopingWithLongVariableNames(longVariableNameWithMoreThanThirtyTwoCharactersVal) {
+    firstParam = longVariableNameWithMoreThanThirtyTwoCharactersVal;
+    give firstParam + 10;
+}
+
+display "Begin test19";
+
+x = calculateSumOfThree(1, 2, 3);
+display x;
+
+y = multiplyByTwo(x);
+display y;
+
+z = testScopingWithLongVariableNames(100);
+display z;
+
+display "End test19";

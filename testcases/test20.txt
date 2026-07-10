@@ -1,0 +1,21 @@
+display "Precedence Test";
+
+x = 5;
+y = 4;
+
+if (x == y + 1) {
+    display "x == y + 1 is true";
+} else {
+    display "x == y + 1 is false";
+}
+
+a = 10;
+b = 5;
+c = 8;
+d = 4;
+
+if (a + b > c + d) {
+    display "a + b > c + d is true";
+} else {
+    display "a + b > c + d is false";
+}

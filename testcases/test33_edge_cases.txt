@@ -1,0 +1,4 @@
+int a;
+float b = 2;
+a = b;
+display a;

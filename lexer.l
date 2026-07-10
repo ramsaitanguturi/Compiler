@@ -1,5 +1,6 @@
 %{
 #include "ast.h"
+#include "symbol.h"
 #include "parser.tab.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,6 +8,7 @@
 %}
 
 %option noyywrap
+%option yylineno
 
 DIGIT   [0-9]
 LETTER  [a-zA-Z]
@@ -20,6 +22,9 @@ LETTER  [a-zA-Z]
 "while"          { return WHILE; }
 "give"           { return RETURN; }    	/*give for return*/
 "func"           { return FUNC; }	/*func for function*/
+"int"            { yylval.num = TYPE_INT; return TYPE; }
+"float"          { yylval.num = TYPE_FLOAT; return TYPE; }
+"char"           { yylval.num = TYPE_CHAR; return TYPE; }
 
 \"[^\"]*\" {
     yylval.str = strdup(yytext);	/* for matching strings */
@@ -30,6 +35,11 @@ LETTER  [a-zA-Z]
 {LETTER}({LETTER}|{DIGIT})* {		/*rule for identofier*/
     yylval.str = strdup(yytext);
     return ID;
+}
+
+{DIGIT}+\.{DIGIT}+ {
+    yylval.fnum = atof(yytext);
+    return FLOAT_NUM;
 }
 
 {DIGIT}+ {				/*rule for digits*/
@@ -43,6 +53,9 @@ LETTER  [a-zA-Z]
 "/"  { return DIV; }
 "%"  { return REM; }
 "="  { return ASSIGN; }
+"&&" { return AND; }
+"||" { return OR; }
+"!"  { return NOT; }
 
 "("  { return LPAREN; }
 ")"  { return RPAREN; }
@@ -59,8 +72,8 @@ LETTER  [a-zA-Z]
 [ \t\r\n]+ { }
 
 . {
-    printf("Lexical error: invalid character '%s'\n", yytext); /*error handeling*/
-    exit(1);
+    printf("Lexical error: Line %d: invalid character '%s'\n", yylineno, yytext); /*error handeling*/
+    clean_exit(1);
 }
 
 %%

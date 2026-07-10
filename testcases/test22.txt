@@ -1,0 +1,21 @@
+x = 5;
+y = 10;
+z = -5;
+
+if (x > 0 && y > x) {
+    display 1;
+} else {
+    display 0;
+}
+
+if (x > y || z < 0) {
+    display 2;
+} else {
+    display 0;
+}
+
+if (!(x == y)) {
+    display 3;
+} else {
+    display 0;
+}

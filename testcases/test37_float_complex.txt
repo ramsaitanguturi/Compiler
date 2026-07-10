@@ -1,0 +1,9 @@
+float x;
+float y;
+x = 5.5;
+y = 2.0;
+if (x > y) {
+    display 1.1;
+} else {
+    display 0.0;
+}

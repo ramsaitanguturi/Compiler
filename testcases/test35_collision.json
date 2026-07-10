@@ -1,0 +1,7 @@
+{
+  "input": "",
+  "expected_compiler_exit_code": 0,
+  "expected_compiler_output": "",
+  "expected_program_exit_code": 0,
+  "expected_program_output": "0\n19\n77\n"
+}
