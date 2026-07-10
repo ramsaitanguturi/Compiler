@@ -45,7 +45,7 @@ Simple C  →  Three-Address Code  →  C Source Transpilation (output.c)  →  
 
 ```bash
 # Clone the repository
-git clone https://github.com/ayushgatla/Compiler.git
+git clone https://github.com/ramsaitanguturi/Compiler.git
 cd Compiler
 
 # Build using Bison, Flex, and GCC

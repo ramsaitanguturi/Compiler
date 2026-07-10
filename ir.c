@@ -97,6 +97,7 @@ void emit_args(AST *node)
     {
         char *arg = generate_expr(node);
         emit(IR_PARAM, "", arg, "");
+        free(arg);
     }
 }
 
@@ -160,6 +161,8 @@ char *generate_expr(AST *node)
         else op = IR_REM;
 
         emit(op, t, left, right);  //expression created with required args
+        free(left);
+        free(right);
         return t;
     }
 
@@ -183,6 +186,8 @@ char *generate_expr(AST *node)
         else op = IR_NE;
 
         emit(op, t, left, right);
+        free(left);
+        free(right);
         return t;
     }
 
@@ -193,6 +198,8 @@ char *generate_expr(AST *node)
         char *t = new_temp_typed(TYPE_INT);
         IROp op = (node->type == AST_AND) ? IR_AND : IR_OR;
         emit(op, t, left, right);
+        free(left);
+        free(right);
         return t;
     }
 
@@ -201,6 +208,7 @@ char *generate_expr(AST *node)
         char *sub = generate_expr(node->left);
         char *t = new_temp_typed(TYPE_INT);
         emit(IR_NOT, t, sub, "");
+        free(sub);
         return t;
     }
 
@@ -210,6 +218,7 @@ char *generate_expr(AST *node)
         DataType dt = check_type(node, active_function_name);
         char *t = new_temp_typed(dt);
         emit(IR_UNARY_MINUS, t, sub, "");
+        free(sub);
         return t;
     }
 
@@ -241,6 +250,7 @@ void generate_ir(AST *node)
         {
             char *rhs = generate_expr(node->right);
             emit(IR_ASSIGN, node->left->name, rhs, "");
+            free(rhs);
             break;
         }
 
@@ -253,8 +263,10 @@ void generate_ir(AST *node)
             else
             {
                 char *v = generate_expr(node->left);
-                if(v != NULL)
+                if(v != NULL) {
                     emit(IR_PRINT, "", v, "");
+                    free(v);
+                }
             }
             break;
         }
@@ -272,6 +284,7 @@ void generate_ir(AST *node)
             char *L_end  = new_label();
 
             emit(IR_IF_FALSE, "", cond, L_else);
+            free(cond);
             generate_ir(node->right);          // then_branch is node->right directly
             emit(IR_GOTO, "", "", L_end);
             emit(IR_LABEL, "", L_else, "");
@@ -280,6 +293,8 @@ void generate_ir(AST *node)
                 generate_ir(node->third);
 
             emit(IR_LABEL, "", L_end, "");
+            free(L_else);
+            free(L_end);
             break;
         }
         case AST_WHILE:
@@ -290,9 +305,12 @@ void generate_ir(AST *node)
             emit(IR_LABEL, "", L0, "");
             char *cond = generate_expr(node->left);
             emit(IR_IF_FALSE, "", cond, L1);
+            free(cond);
             generate_ir(node->right);
             emit(IR_GOTO, "", "", L0);
             emit(IR_LABEL, "", L1, "");
+            free(L0);
+            free(L1);
             break;
         }
 
@@ -317,6 +335,7 @@ void generate_ir(AST *node)
         {
             char *t = generate_expr(node->left);
             emit(IR_RETURN, "", t, "");
+            free(t);
             break;
         }
 

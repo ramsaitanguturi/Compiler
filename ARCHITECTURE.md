@@ -94,8 +94,10 @@ typedef struct AST {
     struct AST *right;    // Right child (e.g., RHS of expression)
     struct AST *third;    // Third child (e.g., else branch of if statement)
     int value;            // Integer value for AST_NUM
+    double fvalue;        // Floating-point value for AST_FLOAT_NUM
     char *name;           // Variable/Function name
     char *str;            // String literal value
+    int lineno;           // Source line number for diagnostics
 } AST;
 ```
 

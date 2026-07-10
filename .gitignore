@@ -13,3 +13,6 @@ parser.tab.h
 
 # Generated transpiler output C file
 output.c
+
+# VS Code workspace files
+*.code-workspace
